@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LS. Aether Apparel — Serba Ada untuk Remaja</title>
+  <meta name="description" content="LS. Aether Apparel — toko baju remaja serba ada. Dimiliki oleh Fawwazah Sakhi Maheswari.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <audio id="bg-audio" src="assets/bg.wav" loop preload="auto"></audio>
+
+  <header class="site-header glass">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8BB7F0" />
+            <stop offset="100%" stop-color="#93C572" />
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="28" fill="url(#g)" />
+        <path d="M20 40 L32 16 L44 40 Z" fill="#FFCCB3" opacity="0.9"/>
+      </svg>
+      <div class="brand">
+        <strong>LS. Aether Apparel</strong>
+        <span class="tagline">by Fawwazah Sakhi</span>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#terlaris">Terlaris</a>
+      <a href="#produk">Produk</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+
+    <div class="actions">
+      <button id="audio-toggle" class="btn ghost" title="Putar/Stop musik">♫</button>
+      <button id="cart-btn" class="btn cart">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span>Keranjang</span>
+        <span id="cart-count" class="badge">0</span>
+      </button>
+      <button id="checkout-top" class="btn primary">Checkout</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="pop">Aether Apparel</h1>
+        <p>Toko baju remaja serba ada. Gaya kekinian, harga bersahabat, kualitas #NextLevel.</p>
+        <div class="cta-row">
+          <a href="#produk" class="btn primary">Belanja Sekarang</a>
+          <a href="#terlaris" class="btn ghost">Lihat Terlaris</a>
+        </div>
+        <div class="trusts">
+          <span>Gratis ongkir &amp; COD *</span>
+          <span>—</span>
+          <span>Retur 7 hari</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/hero_art.svg" alt="Ilustrasi outfit remaja stylish" />
+      </div>
+    </section>
+
+    <!-- Slider Terlaris -->
+    <section id="terlaris" class="section">
+      <div class="section-head">
+        <h2 class="pop">Produk Terlaris</h2>
+        <div class="dots" id="slider-dots" aria-label="Navigasi slider"></div>
+      </div>
+
+      <div class="slider" id="slider">
+        <button class="slide-nav left" aria-label="Sebelumnya">‹</button>
+        <div class="slides" id="slides">
+          <!-- Slides injected by JS -->
+        </div>
+        <button class="slide-nav right" aria-label="Selanjutnya">›</button>
+      </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section id="produk" class="section">
+      <h2 class="pop">Katalog</h2>
+      <div class="grid" id="product-grid">
+        <!-- products injected by JS -->
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang" class="section about">
+      <div class="card">
+        <h3 class="pop">Tentang LS. Aether Apparel</h3>
+        <p>Dimiliki oleh <strong>Fawwazah Sakhi Maheswari</strong>, LS. Aether Apparel hadir sebagai
+           one-stop fashion store untuk remaja. Dari basic tee, hoodie, sampai aksesoris lucu—
+           semua dirancang untuk <em>mix-and-match</em> gaya harianmu.</p>
+        <p>Alamat toko: <strong>Jl. Bersama</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Keranjang</h3>
+      <button id="cart-close" class="icon-btn" aria-label="Tutup">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="totals">
+        <span>Total</span>
+        <strong id="cart-total">Rp0</strong>
+      </div>
+      <button id="checkout-btn" class="btn primary full">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <dialog id="checkout-modal">
+    <form method="dialog" class="checkout-form">
+      <h3>Checkout</h3>
+      <label>Nama Lengkap
+        <input type="text" id="co-nama" required placeholder="Nama penerima"/>
+      </label>
+      <label>No. WhatsApp
+        <input type="tel" id="co-wa" required placeholder="08xxxxxxxxxx"/>
+      </label>
+      <label>Alamat Pengiriman
+        <textarea id="co-alamat" required placeholder="Tulis alamat lengkap…"></textarea>
+      </label>
+      <div class="summary">
+        <span>Ringkasan belanja:</span>
+        <strong id="co-total">Rp0</strong>
+      </div>
+      <div class="row">
+        <button value="cancel" class="btn ghost">Batal</button>
+        <button id="co-submit" class="btn primary" value="default">Buat Pesanan</button>
+      </div>
+      <p class="tiny">* Simulasi checkout (tanpa pembayaran). Pesanan dikirim ke WhatsApp Admin.</p>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>© 2025 LS. Aether Apparel · Dibuat dengan cinta ✨</p>
+  </footer>
+
+  <!-- Decorative floating shapes -->
+  <div class="float f1"></div><div class="float f2"></div><div class="float f3"></div>
+</body>
+</html>

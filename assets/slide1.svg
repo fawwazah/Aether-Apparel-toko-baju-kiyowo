@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 380'>
+    <defs>
+      <linearGradient id='s' x1='0' y1='0' x2='1' y2='1'>
+        <stop offset='0%' stop-color='#8BB7F0'/>
+        <stop offset='100%' stop-color='#93C572'/>
+      </linearGradient>
+    </defs>
+    <rect width='100%' height='100%' fill='url(#s)' opacity='.35'/>
+    <g transform='translate(60,60)'>
+      <rect x='0' y='0' width='540' height='260' rx='26' fill='white' opacity='.95'/>
+      <rect x='40' y='40' width='460' height='30' rx='14' fill='black' opacity='.1'/>
+      <rect x='40' y='90' width='420' height='20' rx='10' fill='black' opacity='.08'/>
+      <rect x='40' y='130' width='380' height='20' rx='10' fill='black' opacity='.08'/>
+      <circle cx='900' cy='140' r='100' fill='url(#s)'/>
+      <rect x='830' y='260' width='160' height='14' rx='7' fill='black' opacity='.12'/>
+      <text x='600' y='60' font-family='Poppins' font-weight='800' font-size='48' fill='black' opacity='.7'>Drop Baru: Pastel Series</text>
+    </g>
+    </svg>
